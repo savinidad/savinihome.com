@@ -36,7 +36,12 @@ function init(){
     bt.onclick=function(){mode("tree");full();tw.scrollLeft=0;};
     bl.onclick=function(){mode("list");};
     bf.onclick=function(){fit();};
-    if(window.innerWidth<720){mode("list");}else{mode("tree");if(tw.clientWidth<W+24)fit();}
+    // Auto-fit only when the tree still stays readable; otherwise scroll sideways at full size.
+    if(window.innerWidth<720){mode("list");}else{
+      mode("tree");
+      var s0=(tw.clientWidth-20)/W;
+      if(s0<1 && s0>=0.72)fit();
+    }
     window.addEventListener("resize",function(){if(!tw.hidden&&tw.dataset.s&&tw.dataset.s!=="1")fit();});
     if(location.hash&&document.getElementById(location.hash.slice(1))){mode("tree");full();}
   }
